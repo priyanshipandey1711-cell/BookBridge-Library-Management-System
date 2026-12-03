@@ -1,0 +1,4 @@
+package com.bookbridge.books;
+import jakarta.persistence.*;
+@Entity public class Book{@Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;private String title;private String author;private String category;private int quantity;
+public Book(){} public Long getId(){return id;} public String getTitle(){return title;} public void setTitle(String v){title=v;} public String getAuthor(){return author;} public void setAuthor(String v){author=v;} public String getCategory(){return category;} public void setCategory(String v){category=v;} public int getQuantity(){return quantity;} public void setQuantity(int v){quantity=v;}}

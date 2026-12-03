@@ -1,0 +1,10 @@
+package com.bookbridge.books;
+import org.springframework.web.bind.annotation.*;import org.springframework.http.HttpStatus;import org.springframework.web.server.ResponseStatusException;import java.util.*;
+@RestController @RequestMapping("/api/books") @CrossOrigin(origins="*") public class BookController{private final BookRepository repo;public BookController(BookRepository r){repo=r;}
+@GetMapping public List<Book> all(@RequestParam(required=false) String search){return search==null||search.isBlank()?repo.findAll():repo.findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(search,search);}
+@GetMapping("/{id}") public Book one(@PathVariable Long id){return repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Book not found"));}
+@PostMapping public Book add(@RequestBody Book b){if(b.getQuantity()<0)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Quantity cannot be negative");return repo.save(b);}
+@PutMapping("/{id}") public Book update(@PathVariable Long id,@RequestBody Book b){Book x=one(id);x.setTitle(b.getTitle());x.setAuthor(b.getAuthor());x.setCategory(b.getCategory());x.setQuantity(b.getQuantity());return repo.save(x);}
+@DeleteMapping("/{id}") public void delete(@PathVariable Long id){repo.delete(one(id));}
+@PutMapping("/{id}/decrease") public Book decrease(@PathVariable Long id){Book b=one(id);if(b.getQuantity()<1)throw new ResponseStatusException(HttpStatus.CONFLICT,"No copies available");b.setQuantity(b.getQuantity()-1);return repo.save(b);}
+@PutMapping("/{id}/increase") public Book increase(@PathVariable Long id){Book b=one(id);b.setQuantity(b.getQuantity()+1);return repo.save(b);}}

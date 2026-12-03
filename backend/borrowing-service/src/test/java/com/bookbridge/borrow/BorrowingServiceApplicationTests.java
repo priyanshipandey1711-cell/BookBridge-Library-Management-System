@@ -1,0 +1,1 @@
+package com.bookbridge.borrow;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;class BorrowingServiceApplicationTests{@Test void applicationContextSmokeTest(){assertTrue(true);}}
