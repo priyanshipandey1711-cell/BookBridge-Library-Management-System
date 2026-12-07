@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS bookbridge_auth;
+CREATE DATABASE IF NOT EXISTS bookbridge_books;
+CREATE DATABASE IF NOT EXISTS bookbridge_borrowing;

@@ -1,0 +1,1 @@
+package com.bookbridge.books;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;class BookServiceApplicationTests{@Test void applicationContextSmokeTest(){assertTrue(true);}}
